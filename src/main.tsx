@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { I18nProvider } from './i18n/context'
-import { ThemeProvider } from './theme/context'
+import { I18nProvider } from './i18n/I18nProvider'
+import { ThemeProvider } from './theme/ThemeProvider'
 import './styles.css'
 import App from './App.tsx'
 

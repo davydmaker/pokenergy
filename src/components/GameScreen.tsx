@@ -1,4 +1,4 @@
-import { useReducer, useState, useCallback, useEffect, useRef } from 'react';
+import { useReducer, useState, useCallback, useEffect, useEffectEvent, useRef } from 'react';
 import type { DeckConfig, GameState, HistoryEntry } from '../game/types';
 import { countEnergiesInDeck, totalEnergiesInDeck, getEnergyId } from '../game/engine';
 import { OPPONENT_HISTORY_LIMIT } from '../game/constants';
@@ -30,15 +30,16 @@ export default function GameScreen({ config, onBack, playerName, isMyTurn, onPas
   const gs = state.current;
   const isFirstRender = useRef(true);
 
-  const onStateChangeRef = useRef(onStateChange);
-  onStateChangeRef.current = onStateChange;
+  const notifyStateChange = useEffectEvent((next: GameState) => {
+    onStateChange?.(next);
+  });
 
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    onStateChangeRef.current?.(gs);
+    notifyStateChange(gs);
   }, [gs]);
 
   const [drawResult, setDrawResult] = useState<DrawResult>(() => {
@@ -58,13 +59,13 @@ export default function GameScreen({ config, onBack, playerName, isMyTurn, onPas
   const [confirmUndo, setConfirmUndo] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
 
-  const prevIsMyTurn = useRef(isMyTurn);
-  useEffect(() => {
-    if (isMyTurn === true && prevIsMyTurn.current === false) {
+  const [prevIsMyTurn, setPrevIsMyTurn] = useState(isMyTurn);
+  if (isMyTurn !== prevIsMyTurn) {
+    setPrevIsMyTurn(isMyTurn);
+    if (isMyTurn === true && prevIsMyTurn === false) {
       setDrewThisTurn(false);
     }
-    prevIsMyTurn.current = isMyTurn;
-  }, [isMyTurn]);
+  }
 
   const turnBlocked = isMyTurn === false;
 
@@ -269,7 +270,7 @@ export default function GameScreen({ config, onBack, playerName, isMyTurn, onPas
             <h3>{op.name} - {t('game.history')}</h3>
             {publicHistory.slice(0, OPPONENT_HISTORY_LIMIT).map((h, j) => (
               <div key={j} className={`history-item ${h.isEnergy ? 'energy' : 'not-energy'}`}>
-                {h.time} - {t(h.key as any, resolveHistoryParams(h.params))}
+                {h.time} - {t(h.key, resolveHistoryParams(h.params))}
               </div>
             ))}
             {publicHistory.length === 0 && (

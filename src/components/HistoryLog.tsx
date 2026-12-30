@@ -25,7 +25,7 @@ export default function HistoryLog({ history }: Props) {
       <h3>{t('game.history')}</h3>
       {history.filter(h => !h.publicOnly).slice(0, HISTORY_DISPLAY_LIMIT).map((h, i) => (
         <div key={i} className={`history-item ${h.isEnergy ? 'energy' : 'not-energy'}`}>
-          {h.time} - {t(h.key as any, resolveParams(h.params))}
+          {h.time} - {t(h.key, resolveParams(h.params))}
         </div>
       ))}
     </div>

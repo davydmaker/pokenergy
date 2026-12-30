@@ -1,9 +1,9 @@
 {
   "name": "pokenergy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Virtual Energy Deck for Pokemon TCG - Track energy cards without physical decks",
   "type": "module",
-  "license": "MIT",
+  "license": "GPL-2.0-only",
   "author": {
     "name": "Beater Studios",
     "url": "https://beaterstudios.com"

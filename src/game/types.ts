@@ -1,3 +1,5 @@
+import type { TranslationKey } from '../i18n/translations';
+
 export interface EnergyType {
   id: string;
   name: string;
@@ -28,7 +30,7 @@ export interface DeckConfig {
 }
 
 export interface HistoryEntry {
-  key: string;
+  key: TranslationKey;
   params?: Record<string, string | number>;
   isEnergy: boolean;
   time: string;

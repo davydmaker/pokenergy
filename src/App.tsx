@@ -39,20 +39,21 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const rejoinRoomId = screen.type === 'rejoin' ? screen.roomId : null;
+
   useEffect(() => {
-    if (screen.type !== 'rejoin') return;
-    const roomId = screen.roomId;
+    if (!rejoinRoomId) return;
     (async () => {
       try {
         const playerId = await getPlayerId();
-        setScreen({ type: 'online', roomId, playerId });
+        setScreen({ type: 'online', roomId: rejoinRoomId, playerId });
       } catch (e) {
         console.error('Failed to rejoin room:', e);
         clearRoomHash();
         setScreen({ type: 'config' });
       }
     })();
-  }, [screen.type]);
+  }, [rejoinRoomId]);
 
   function navigateTo(s: Screen) {
     if (s.type === 'online') {

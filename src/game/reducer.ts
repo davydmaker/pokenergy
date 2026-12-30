@@ -1,4 +1,5 @@
 import type { GameState, Card, DeckConfig, HistoryEntry } from './types';
+import type { TranslationKey } from '../i18n/translations';
 import { buildDeck, shuffle, isEnergy, getEnergyId } from './engine';
 import { UNDO_STACK_LIMIT } from './constants';
 
@@ -27,7 +28,7 @@ function now(): string {
   return new Date().toLocaleTimeString();
 }
 
-function h(key: string, isEnergy: boolean, params?: Record<string, string | number>, priv?: boolean, publicOnly?: boolean): HistoryEntry {
+function h(key: TranslationKey, isEnergy: boolean, params?: Record<string, string | number>, priv?: boolean, publicOnly?: boolean): HistoryEntry {
   return { key, params, isEnergy, time: now(), private: priv, publicOnly };
 }
 
